@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaInsight - Prototipo Interactivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* PÁGINA 1: LANDING */
+        .landing-page {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .landing-page h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .landing-page p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 10px;
+        }
+
+        /* PÁGINA 2: PLANES */
+        .plans-page {
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .plans-page.active {
+            display: block;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h2 {
+            font-size: 36px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .segment-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .segment-btn {
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .segment-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .segment-btn:hover {
+            border-color: #667eea;
+        }
+
+        .level-selector {
+            display: none;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .level-selector.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+
+        .level-btn {
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .level-btn.active {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+
+        .plan-details {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .plan-details.active {
+            display: block;
+        }
+
+        .plan-details h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .plan-feature {
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .plan-feature:last-child {
+            border-bottom: none;
+        }
+
+        .plan-price {
+            font-size: 24px;
+            color: #10b981;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .btn-access {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-access:hover {
+            background: #5568d3;
+        }
+
+        /* PÁGINA 3: BIBLIOTECA */
+        .library-page {
+            display: none;
+            padding: 20px;
+        }
+
+        .library-page.active {
+            display: block;
+        }
+
+        .library-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .library-info {
+            flex: 1;
+        }
+
+        .library-info h2 {
+            margin-bottom: 10px;
+        }
+
+        .download-counter {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.3);
+            height: 6px;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #10b981;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .library-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .library-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+        }
+
+        .library-sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .area-section {
+            margin-bottom: 15px;
+        }
+
+        .area-title {
+            font-weight: 600;
+            color: #667eea;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .area-title:hover {
+            background: #f3f4f6;
+        }
+
+        .area-title.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .area-items {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .area-items.active {
+            display: block;
+        }
+
+        .tech-item {
+            padding: 8px 12px;
+            margin-left: 10px;
+            background: #f3f4f6;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 5px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .tech-item:hover {
+            background: #e5e7eb;
+            transform: translateX(5px);
+        }
+
+        .tech-item.active {
+            background: #10b981;
+            color: white;
+        }
+
+        .library-main {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            min-height: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .welcome-message h3 {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .tech-tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .resource-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .resource-type {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .resource-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .resource-meta {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 15px;
+        }
+
+        .btn-download {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-download:hover {
+            background: #059669;
+        }
+
+        .btn-download:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+        }
+
+        .btn-download.downloaded {
+            background: #f3f4f6;
+            color: #10b981;
+            border: 1px solid #10b981;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .module-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .module-card h4 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .module-card p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .library-content {
+                grid-template-columns: 1fr;
+            }
+
+            .library-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .library-controls {
+                width: 100%;
+            }
+
+            .btn-secondary {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PÁGINA 1: LANDING -->
+        <div class="landing-page" id="landingPage">
+            <h1>🏥 NovaInsight</h1>
+            <p>Plataforma de comprensión de tecnologías biomédicas emergentes</p>
+            <p>Acceso a biblioteca completa: 8 áreas, 40 tecnologías, 400+ recursos</p>
+
+            <div class="benefits">
+                <div class="benefit-card">
+                    <h3>📚 Biblioteca Completa</h3>
+                    <p>Acceso a contenidos de 8 áreas de medicina y ciencia</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>🔍 Información Verificada</h3>
+                    <p>Todos los recursos son técnicamente verificados</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>⚖️ Marco Legal</h3>
+                    <p>Información normativa según regulaciones colombianas</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>🌍 Impacto Social</h3>
+                    <p>Análisis de equidad, acceso y sostenibilidad</p>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="goToPlans()">Ver Planes</button>
+        </div>
+
+        <!-- PÁGINA 2: PLANES -->
+        <div class="plans-page" id="plansPage">
+            <div class="page-header">
+                <h2>Selecciona tu Plan</h2>
+                <p>Acceso inmediato a la biblioteca completa. Las limitaciones son por licencias y descargas mensuales.</p>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom: 15px; color: #667eea;">1. Selecciona Segmento:</h3>
+                <div class="segment-selector" id="segmentSelector"></div>
+
+                <h3 style="margin-bottom: 15px; color: #667eea; margin-top: 30px;">2. Selecciona Nivel:</h3>
+                <div class="level-selector" id="levelSelector"></div>
+
+                <div class="plan-details" id="planDetails"></div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 3: BIBLIOTECA -->
+        <div class="library-page" id="libraryPage">
+            <div class="library-header">
+                <div class="library-info">
+                    <h2 id="libraryTitle">Bienvenido a tu Biblioteca</h2>
+                    <p id="libraryDesc">Selecciona un tema para comenzar</p>
+                </div>
+                <div class="library-controls">
+                    <button class="btn-secondary" onclick="goToPlans()">Cambiar Plan</button>
+                    <button class="btn-secondary" onclick="goToLanding()">Cerrar Sesión</button>
+                </div>
+            </div>
+
+            <div class="download-counter" style="margin-bottom: 20px;">
+                <span>📊 Descargas este mes: <span id="downloadCount">0</span>/<span id="downloadMax">20</span></span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="library-content">
+                <div class="library-sidebar" id="librarySidebar"></div>
+                <div class="library-main" id="libraryMainContent">
+                    <div class="welcome-message">
+                        <h3>📚 Explorador de Tecnologías Biomédicas</h3>
+                        <p>Selecciona un área en el menú lateral para comenzar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATOS COMPLETOS INTEGRADOS
+        const plansData = {
+            "Instituciones Educativas": {
+                "Básico": { licencias: 1000, descargas: 5, precio: "$2,499,999/año" },
+                "Intermedio": { licencias: 5000, descargas: 10, precio: "$9,999,999/año" },
+                "Avanzado": { licencias: 10000, descargas: 20, precio: "$14,999,999/año" }
+            },
+            "Centros Médicos y Hospitales": {
+                "Básico": { licencias: 100, descargas: 5, precio: "$2,499,999/año" },
+                "Intermedio": { licencias: 500, descargas: 10, precio: "$9,999,999/año" },
+                "Avanzado": { licencias: 1000, descargas: 20, precio: "$14,999,999/año" }
+            },
+            "Entidades Reguladoras": {
+                "Básico": { licencias: 50, descargas: 5, precio: "$999,999/año" },
+                "Intermedio": { licencias: 100, descargas: 10, precio: "$2,999,999/año" },
+                "Avanzado": { licencias: 200, descargas: 20, precio: "$7,999,999/año" }
+            },
+            "Plan Social": {
+                "Básico": { licencias: 15, descargas: 5, precio: "$49,999/año" },
+                "Intermedio": { licencias: 30, descargas: 10, precio: "$99,999/año" },
+                "Avanzado": { licencias: 40, descargas: 20, precio: "$149,999/año" }
+            },
+            "Plan Individual": {
+                "Básico": { licencias: 1, descargas: 5, precio: "$14,999/mes" },
+                "Intermedio": { licencias: 1, descargas: 15, precio: "$29,999/mes" },
+                "Avanzado": { licencias: 1, descargas: 30, precio: "$59,999/mes" }
+            }
+        };
+
+        const bibliotecaData = {
+            "Oncología": {
+                "Radioterapia de Intensidad Modulada (IMRT)": {
+                    recursos: [
+                        "[Libro] Fundamentos de IMRT Modernos",
+                        "[Artículo] IMRT en cánceres de cabeza y cuello",
+                        "[Proyecto] Implementación IMRT Hospital San José",
+                        "[Libro] Planificación de tratamiento en IMRT",
+                        "[Artículo] Análisis de dosis en IMRT",
+                        "[Proyecto] Estudio comparativo IMRT vs 3D-CRT",
+                        "[Guía] Guía clínica de IMRT 2024",
+                        "[Video] Demostración técnica de planificación",
+                        "[Artículo] Complicaciones y manejo en IMRT",
+                        "[Investigación] Efectos secundarios a largo plazo"
+                    ],
+                    uso_clinico: ["Protocolos de planificación", "Capacitación de operadores", "Validación de planes", "Control de calidad"],
+                    legal: ["Regulación INVIMA", "Responsabilidad médica", "Consentimiento informado", "Documentación clínica"],
+                    impacto: ["Acceso equitativo en Colombia", "Costos y financiamiento", "Impacto epidemiológico", "Formación de especialistas"]
+                },
+                "Terapia Dirigida con Inhibidores de Tirosina Quinasa": {
+                    recursos: ["[Libro] Inhibidores de Tirosina Quinasa", "[Artículo] ITQs en cáncer de pulmón", "[Proyecto] Seguimiento de pacientes", "[Artículo] Resistencia a ITQs", "[Guía] Selección de ITQs", "[Libro] Genómica y terapia", "[Investigación] ITQs nueva generación", "[Artículo] Toxicidad y manejo", "[Proyecto] Banco de datos resistencia", "[Video] Monitoreo de efectos"],
+                    uso_clinico: ["Selección de terapia", "Monitoreo de eficacia", "Manejo de toxicidad", "Secuenciamiento"],
+                    legal: ["Pruebas de mutación", "Responsabilidad en selección", "Acceso a medicamentos", "Protección genética"],
+                    impacto: ["Costo vs beneficio", "Acceso en sistemas públicos", "Calidad de vida", "Inequidad"]
+                },
+                "Inmunoterapia (CAR-T)": {
+                    recursos: ["[Libro] Inmunoterapia CAR-T", "[Artículo] CAR-T en leucemias", "[Proyecto] Centro manufactura", "[Investigación] Optimización diseño", "[Guía] Criterios selección", "[Artículo] Síndrome liberación", "[Libro] Ingeniería células", "[Proyecto] Seguimiento 5 años", "[Artículo] CAR-T tumores sólidos", "[Video] Manufactura CAR-T"],
+                    uso_clinico: ["Selección de candidatos", "Protocolo administración", "Manejo toxicidades", "Seguimiento largo plazo"],
+                    legal: ["Autorización regulatoria", "Responsabilidad farmacéutica", "Acceso equitativo", "Propiedad intelectual"],
+                    impacto: ["Precio extremadamente alto", "Disparidades globales", "Impacto revolucionario", "Equidad sistemas"]
+                },
+                "Cirugía Asistida por Robot (Da Vinci)": {
+                    recursos: ["[Libro] Cirugía Robótica Oncología", "[Artículo] Da Vinci prostatectomía", "[Proyecto] Capacitación quirúrgica", "[Guía] Indicaciones robótica", "[Artículo] Curva aprendizaje", "[Investigación] Comparación robótica vs abierta", "[Video] Demostración Da Vinci", "[Libro] Ergonomía técnica", "[Proyecto] Análisis costos", "[Artículo] Complicaciones quirúrgicas"],
+                    uso_clinico: ["Entrenamientos especializados", "Protocolos quirúrgicos", "Manejo complicaciones", "Seguimiento post"],
+                    legal: ["Responsabilidad cirujano", "Mantenimiento seguridad", "Consentimiento quirúrgico", "Estándares"],
+                    impacto: ["Costo inversión inicial", "Mejora recuperación", "Accesibilidad hospitales", "Formación cirujanos"]
+                },
+                "Sistemas de Imagen Molecular (PET-CT)": {
+                    recursos: ["[Libro] PET-CT Oncología", "[Artículo] PET-CT estadificación", "[Proyecto] Centro PET-CT", "[Guía] Radiofármacos", "[Artículo] Dosimetría", "[Investigación] Radiofármacos nuevos", "[Video] Adquisición PET-CT", "[Libro] Interpretación", "[Proyecto] Correlación patología", "[Artículo] Radiotoxicidad trabajadores"],
+                    uso_clinico: ["Protocolos adquisición", "Interpretación diagnóstica", "Control calidad", "Capacitación"],
+                    legal: ["Normas IAEA", "Protección radiológica", "Manejo desechos", "Documentación dosis"],
+                    impacto: ["Acceso ciudades pequeñas", "Costo equipamiento", "Exposición vs beneficio", "Mejora diagnóstica"]
+                }
+            },
+            "Cardiología": {
+                "Marcapasos Inteligentes (IoT)": {
+                    recursos: ["[Libro] Marcapasos Inteligentes", "[Artículo] IoT marcapasos", "[Proyecto] Telemedicina cardiaca", "[Guía] Implantación segura", "[Artículo] Ciberseguridad", "[Investigación] Monitoreo remoto", "[Video] Programación", "[Libro] Fisiología", "[Proyecto] Análisis eventos", "[Artículo] Longevidad baterías"],
+                    uso_clinico: ["Selección marcapasos", "Técnica implantación", "Programación personalizada", "Seguimiento clínico"],
+                    legal: ["Regulación IoT", "Privacidad datos cardiacos", "Responsabilidad fallos", "Cobertura seguro"],
+                    impacto: ["Costo accesible", "Mejora calidad vida", "Acceso países desarrollo", "Equidad"]
+                },
+                "Cateterismo Cardíaco Guiado por IA": {
+                    recursos: ["[Libro] IA Cardiología", "[Artículo] ML análisis coronario", "[Proyecto] Sistema IA", "[Investigación] Precisión IA", "[Guía] Interpretación IA", "[Artículo] Reducción fluoroscopia", "[Video] IA cateterismo", "[Libro] Deep Learning", "[Proyecto] Validación algoritmos", "[Artículo] Seguridad IA"],
+                    uso_clinico: ["Capacitación IA", "Integración flujo", "Decisiones diagnósticas", "Validación hallazgos"],
+                    legal: ["Responsabilidad médico", "Validación regulatoria", "Consentimiento IA", "Discriminación algoritmo"],
+                    impacto: ["Democratización cardiología", "Reducción costos", "Mejora rurales", "Equidad"]
+                },
+                "Desfibriladores Cardioversores Implantables (DCI)": {
+                    recursos: ["[Libro] Desfibriladores", "[Artículo] DCI muerte súbita", "[Proyecto] Registro DCI", "[Guía] Indicaciones", "[Artículo] Complicaciones", "[Investigación] Nuevas terapias", "[Video] Implantación", "[Libro] Programación avanzada", "[Proyecto] Seguimiento", "[Artículo] Calidad vida"],
+                    uso_clinico: ["Selección candidatos", "Técnica quirúrgica", "Programación personalizada", "Monitoreo remoto"],
+                    legal: ["Autorización regulatoria", "Consentimiento detallado", "Manejo emergencias", "Restricciones laborales"],
+                    impacto: ["Acceso limitado rurales", "Costo dispositivo", "Impacto sobrevida", "Retorno laboral"]
+                },
+                "Angiografía Coronaria Digital": {
+                    recursos: ["[Libro] Angiografía Digital", "[Artículo] Angiografía 3D", "[Proyecto] Modernización labs", "[Guía] Protocolos", "[Artículo] Reducción radiación", "[Investigación] Post-procesamiento", "[Video] Técnica", "[Libro] Anatomía coronaria", "[Proyecto] Análisis calidad", "[Artículo] Artefactos"],
+                    uso_clinico: ["Capacitación técnicos", "Protocolos adquisición", "Interpretación diagnóstica", "Control calidad"],
+                    legal: ["Protección radiológica", "Datos imagen", "Estándares diagnósticos", "Responsabilidad hallazgos"],
+                    impacto: ["Mejora diagnóstica", "Reducción mortalidad", "Accesibilidad", "Equidad"]
+                },
+                "Stents Bioabsorbibles": {
+                    recursos: ["[Libro] Stents Bioabsorbibles", "[Artículo] Bioabsorbibles vs metálicos", "[Proyecto] Seguimiento clínico", "[Investigación] Biodegradación", "[Guía] Selección pacientes", "[Artículo] Complicaciones tardías", "[Video] Implantación", "[Libro] Materiales", "[Proyecto] Comparación marcas", "[Artículo] Impacto clínico"],
+                    uso_clinico: ["Indicaciones específicas", "Técnica implantación", "Monitoreo post", "Seguimiento prolongado"],
+                    legal: ["Regulación bioabsorbibles", "Garantía manufacturera", "Análisis costo-beneficio", "Consentimiento"],
+                    impacto: ["Costo más elevado", "Beneficios largo plazo", "Acceso economías pobres", "Mejora calidad vida"]
+                }
+            },
+            "Neurología": {
+                "Interfaces Cerebro-Computadora (BCI)": {
+                    recursos: ["[Libro] Interfaces Cerebro", "[Artículo] BCI parálisis", "[Proyecto] Laboratorio BCI", "[Investigación] Decodificación", "[Guía] Cirugía implante", "[Artículo] Invasivos no-invasivos", "[Video] Demostración BCI", "[Libro] Neurofisiología", "[Proyecto] Rehabilitación", "[Artículo] Ética BCI"],
+                    uso_clinico: ["Selección candidatos", "Implantación quirúrgica", "Entrenamiento pacientes", "Monitoreo neurológico"],
+                    legal: ["Consentimiento ensayos", "Propiedad intelectual", "Privacidad procesos", "Responsabilidad fallos"],
+                    impacto: ["Restauración función", "Esperanza paralizados", "Costo prohibitivo", "Disparidades acceso"]
+                },
+                "Estimulación Cerebral Profunda (DBS)": {
+                    recursos: ["[Libro] Estimulación Cerebral", "[Artículo] DBS Parkinson", "[Proyecto] Centro DBS", "[Guía] Selección blancos", "[Artículo] DBS depresión", "[Investigación] Mecanismos", "[Video] Implantación", "[Libro] Neurocirugía", "[Proyecto] Seguimiento 10 años", "[Artículo] Efectos cognitivos"],
+                    uso_clinico: ["Evaluación candidatos", "Técnica estereotáxica", "Programación óptima", "Manejo efectos"],
+                    legal: ["Consentimiento psiquiatría", "Responsabilidad neuroquirúrgica", "Regulación indicaciones", "Seguimiento ético"],
+                    impacto: ["Mejora Parkinson", "Acceso limitado", "Costo procedimiento", "Calidad vida"]
+                },
+                "Resonancia Magnética Funcional (fMRI)": {
+                    recursos: ["[Libro] fMRI Cerebro", "[Artículo] fMRI epilepsia", "[Proyecto] Laboratorio fMRI", "[Investigación] Artefactos", "[Guía] Protocolos", "[Artículo] Reproducibilidad", "[Video] Procesamiento", "[Libro] BOLD", "[Proyecto] Mapeo lenguaje", "[Artículo] Limitaciones"],
+                    uso_clinico: ["Mapeo pre-quirúrgico", "Evaluación cognitiva", "Predicción pronóstico", "Investigación"],
+                    legal: ["Validez clínica", "Privacidad cerebral", "Consentimiento", "Limitaciones técnicas"],
+                    impacto: ["Preservación neurológica", "Acceso neuroimagen", "Costo equipamiento", "Equidad"]
+                },
+                "Neuronavegación Quirúrgica": {
+                    recursos: ["[Libro] Neuronavegación", "[Artículo] Sistemas modernos", "[Proyecto] Implementación", "[Guía] Registro imágenes", "[Artículo] Precisión", "[Investigación] IA desplazamiento", "[Video] Técnica quirúrgica", "[Libro] Anatomía estereotáxica", "[Proyecto] Análisis errores", "[Artículo] Curva aprendizaje"],
+                    uso_clinico: ["Planeamiento pre", "Registro imágenes", "Guía intraoperatoria", "Validación resecciones"],
+                    legal: ["Responsabilidad quirúrgica", "Estándares precisión", "Documentación", "Consentimiento"],
+                    impacto: ["Preservación neurológica", "Reducción déficits", "Acceso especializados", "Capacitación"]
+                },
+                "Sistemas de Monitoreo Neurofisiológico": {
+                    recursos: ["[Libro] Monitoreo Neurofisiológico", "[Artículo] MNIO médula", "[Proyecto] Red MNIO", "[Guía] Estándares", "[Artículo] Sensibilidad especificidad", "[Investigación] Nuevas técnicas", "[Video] Configuración", "[Libro] Neurofisiología clínica", "[Proyecto] Análisis alertas", "[Artículo] Prevención déficits"],
+                    uso_clinico: ["Preparación equipo", "Monitoreo continuo", "Interpretación señales", "Comunicación"],
+                    legal: ["Responsabilidad neurofisiólogo", "Estándares interpretación", "Documentación eventos", "Protección"],
+                    impacto: ["Prevención parálisis", "Mejora seguridad", "Acceso especialistas", "Equidad"]
+                }
+            },
+            "Oftalmología": {
+                "Lentes Intraoculares Ajustables": {
+                    recursos: ["[Libro] Lentes Intraoculares", "[Artículo] LIO post-op", "[Proyecto] Programa LIO", "[Investigación] Óptica", "[Guía] Selección", "[Artículo] Resultados", "[Video] Implantación", "[Libro] Biometría", "[Proyecto] Satisfacción", "[Artículo] Complicaciones"],
+                    uso_clinico: ["Biometría preoperatoria", "Selección LIO", "Técnica implantación", "Ajuste post"],
+                    legal: ["Consentimiento refractivo", "Garantía LIO", "Responsabilidad resultados", "Costo paciente"],
+                    impacto: ["Corrección refracción", "Mejora visual", "Acceso tecnología", "Equidad"]
+                },
+                "Cirugía LASIK Guiada por IA": {
+                    recursos: ["[Libro] LASIK IA", "[Artículo] IA predicción", "[Proyecto] Centro LASIK", "[Guía] Criterios", "[Artículo] Precisión IA", "[Investigación] ML ablación", "[Video] LASIK IA", "[Libro] Biomecánica", "[Proyecto] Seguimiento", "[Artículo] Complicaciones"],
+                    uso_clinico: ["Evaluación preop", "Programación personalizada", "Ejecución", "Seguimiento"],
+                    legal: ["Consentimiento refractivo", "Responsabilidad", "Validación algoritmos", "Garantía"],
+                    impacto: ["Corrección miopía", "Independencia gafas", "Acceso desarrollados", "Equidad"]
+                },
+                "Tomografía de Coherencia Óptica (OCT)": {
+                    recursos: ["[Libro] OCT Clínica", "[Artículo] OCT mácula", "[Proyecto] Centro OCT", "[Investigación] Modalidades", "[Guía] Interpretación", "[Artículo] OCT angiografía", "[Video] Adquisición", "[Libro] Anatomía retina", "[Proyecto] Seguimiento", "[Artículo] Artefactos"],
+                    uso_clinico: ["Diagnóstico patología", "Seguimiento tratamientos", "Planificación quirúrgica", "Control calidad"],
+                    legal: ["Consentimiento OCT", "Validez diagnóstica", "Documentación", "Responsabilidad"],
+                    impacto: ["Detección temprana", "Seguimiento no-invasivo", "Acceso clínicas", "Equidad"]
+                },
+                "Implantes Retinianos": {
+                    recursos: ["[Libro] Implantes Retinianos", "[Artículo] Implante pigmentaria", "[Proyecto] Programa implantes", "[Investigación] Neuroplasticidad", "[Guía] Selección", "[Artículo] Resultados visuales", "[Video] Cirugía", "[Libro] Bioingeniería", "[Proyecto] Rehabilitación", "[Artículo] Expectativas"],
+                    uso_clinico: ["Evaluación oftalmológica", "Cirugía implante", "Rehabilitación visual", "Seguimiento"],
+                    legal: ["Consentimiento experimental", "Expectativas realistas", "Responsabilidad quirúrgica", "Acceso equitativo"],
+                    impacto: ["Restauración parcial", "Esperanza ciegos", "Costo extremadamente alto", "Disparidades"]
+                },
+                "Análisis de Retina por Deep Learning": {
+                    recursos: ["[Libro] IA Retina", "[Artículo] DL retinopatía", "[Proyecto] Sistema IA", "[Investigación] Validación", "[Guía] Interpretación", "[Artículo] Sensibilidad especificidad", "[Video] Demostración IA", "[Libro] Redes neuronales", "[Proyecto] Cribado", "[Artículo] Equidad"],
+                    uso_clinico: ["Cribado pacientes", "Análisis imágenes", "Derivación casos", "Monitoreo patología"],
+                    legal: ["Responsabilidad diagnóstica", "Validación regulatoria", "Privacidad datos", "Consentimiento"],
+                    impacto: ["Detección temprana", "Cribado remotos", "Acceso oftalmología", "Prevención ceguera"]
+                }
+            },
+            "Ortopedia": {
+                "Prótesis Robóticas Inteligentes": {
+                    recursos: ["[Libro] Prótesis Robóticas", "[Artículo] Inteligentes amputados", "[Proyecto] Centro prótesis", "[Investigación] Interfaz neural", "[Guía] Selección", "[Artículo] Reinserción social", "[Video] Demostración", "[Libro] Biomecánica", "[Proyecto] Seguimiento", "[Artículo] Costo-beneficio"],
+                    uso_clinico: ["Evaluación candidatos", "Alineación ajuste", "Entrenamiento uso", "Manejo complicaciones"],
+                    legal: ["Cobertura asegurada", "Responsabilidad ajuste", "Mantenimiento garantizado", "Derechos amputado"],
+                    impacto: ["Restauración función", "Reinserción laboral", "Mejora psicológica", "Equidad acceso"]
+                },
+                "Artroplastia Asistida por Robot": {
+                    recursos: ["[Libro] Artroplastia Robótica", "[Artículo] Robot rodilla", "[Proyecto] Quirófano robótico", "[Guía] Indicaciones", "[Artículo] Precisión robot", "[Investigación] Resultados", "[Video] Demostración", "[Libro] Técnica quirúrgica", "[Proyecto] Análisis costos", "[Artículo] Complicaciones"],
+                    uso_clinico: ["Entrenamiento quirúrgico", "Protocolos", "Recuperación post", "Rehabilitación"],
+                    legal: ["Responsabilidad cirujano", "Validación robot", "Consentimiento", "Estándares"],
+                    impacto: ["Mejora alineación", "Longevidad prótesis", "Costo elevado", "Acceso limitado"]
+                },
+                "Materiales Bioabsorbibles": {
+                    recursos: ["[Libro] Bioabsorbibles Ortopedia", "[Artículo] Tornillos fracturas", "[Proyecto] Biopolímeros", "[Investigación] Biodegradación", "[Guía] Selección", "[Artículo] Biocompatibilidad", "[Video] Fabricación", "[Libro] Ciencia materiales", "[Proyecto] Seguimiento radiográfico", "[Artículo] Complicaciones"],
+                    uso_clinico: ["Indicaciones bioabsorbibles", "Técnica implantación", "Seguimiento radiográfico", "Manejo complicaciones"],
+                    legal: ["Regulación bioabsorbibles", "Garantía material", "Responsabilidad fallos", "Consentimiento"],
+                    impacto: ["Evita remoción", "Mejora integración", "Costo inicial alto", "Equidad quirúrgica"]
+                },
+                "Exoesqueletos Rehabilitadores": {
+                    recursos: ["[Libro] Exoesqueletos", "[Artículo] Exo parálisis", "[Proyecto] Centro exoesqueletos", "[Investigación] Neuroplasticidad", "[Guía] Selección", "[Artículo] Recuperación marcha", "[Video] Demostración", "[Libro] Ingeniería", "[Proyecto] Seguimiento", "[Artículo] Costo-efectividad"],
+                    uso_clinico: ["Evaluación candidatos", "Entrenamiento uso", "Protocolo rehabilitación", "Monitoreo progreso"],
+                    legal: ["Consentimiento investigación", "Seguridad dispositivo", "Responsabilidad lesiones", "Acceso equitativo"],
+                    impacto: ["Restauración marcha", "Mejora psicológica", "Costo muy elevado", "Esperanza paralizados"]
+                },
+                "Realidad Virtual para Cirugía": {
+                    recursos: ["[Libro] VR Ortopedia", "[Artículo] VR planeamiento", "[Proyecto] Sala VR", "[Investigación] Curva aprendizaje", "[Guía] Protocolos", "[Artículo] Precisión VR", "[Video] Cirugía VR", "[Libro] Inmersión", "[Proyecto] Competencias", "[Artículo] ROI entrenamiento"],
+                    uso_clinico: ["Planeamiento 3D", "Entrenamiento cirujanos", "Simulación", "Validación técnica"],
+                    legal: ["Validez entrenamiento", "Consentimiento", "Responsabilidad", "Estándares"],
+                    impacto: ["Mejora destrezas", "Reducción curva", "Costo infraestructura", "Equidad formación"]
+                }
+            },
+            "Medicina Reproductiva": {
+                "Fertilización In Vitro (FIV) con IA": {
+                    recursos: ["[Libro] FIV Tecnologías", "[Artículo] IA selección", "[Proyecto] Centro FIV", "[Investigación] ML embriología", "[Guía] Protocolos", "[Artículo] Tasas implantación", "[Video] Procedimiento", "[Libro] Embriología", "[Proyecto] Seguimiento embarazo", "[Artículo] Ética"],
+                    uso_clinico: ["Evaluación parejas", "Protocolos estimulación", "Punción ovárica", "Transferencia embrionaria"],
+                    legal: ["Consentimiento informado", "Regulación FIV", "Derechos embrión", "Privacidad genética"],
+                    impacto: ["Acceso maternidad", "Costo muy elevado", "Inequidad acceso", "Consideraciones culturales"]
+                },
+                "Screening Genético Preimplantacional (PGS)": {
+                    recursos: ["[Libro] Genómica Reproducción", "[Artículo] PGS selección", "[Proyecto] Laboratorio PGS", "[Investigación] Aneuploidía", "[Guía] Indicaciones", "[Artículo] Impacto tasas", "[Video] Técnica", "[Libro] Citogenética", "[Proyecto] Base datos", "[Artículo] Ética selección"],
+                    uso_clinico: ["Indicaciones clínicas", "Biopsia embrionaria", "Análisis genético", "Selección embriones"],
+                    legal: ["Regulación PGS", "Consentimiento", "Derechos reproductivos", "Eugenesia vs medicina"],
+                    impacto: ["Mejora implantación", "Reducción abortos", "Costo muy alto", "Dilemas éticos"]
+                },
+                "Criopreservación de Óvulos": {
+                    recursos: ["[Libro] Criopreservación", "[Artículo] Congelación óvulos", "[Proyecto] Banco óvulos", "[Investigación] Vitrificación", "[Guía] Protocolos", "[Artículo] Viabilidad post", "[Video] Técnica", "[Libro] Biología", "[Proyecto] Embarazos", "[Artículo] Edad materna"],
+                    uso_clinico: ["Indicaciones congelación", "Protocolo vitrificación", "Almacenamiento", "Descongelación"],
+                    legal: ["Consentimiento", "Derechos óvulos", "Regulación bancos", "Herencia legal"],
+                    impacto: ["Preservación fertilidad", "Autonomía reproductiva", "Costo moderado", "Equidad género"]
+                },
+                "Análisis de Esperma Automatizado": {
+                    recursos: ["[Libro] Andrología", "[Artículo] Automatización", "[Proyecto] Laboratorio", "[Investigación] IA motilidad", "[Guía] Protocolos WHO", "[Artículo] Concordancia", "[Video] Análisis", "[Libro] Biología esperma", "[Proyecto] Predicción", "[Artículo] Impacto ambiental"],
+                    uso_clinico: ["Toma muestra", "Análisis estandarizado", "Interpretación", "Seguimiento"],
+                    legal: ["Consentimiento", "Privacidad datos", "Confiabilidad diagnóstica", "Responsabilidad"],
+                    impacto: ["Diagnóstico estandarizado", "Mejora precisión", "Acceso laboratorios", "Equidad"]
+                },
+                "Incubadores Inteligentes": {
+                    recursos: ["[Libro] Incubadores", "[Artículo] Monitoreo continuo", "[Proyecto] Centro incubación", "[Investigación] Ambiente", "[Guía] Parámetros", "[Artículo] Implantación", "[Video] Tecnología", "[Libro] Embriología clínica", "[Proyecto] Timelapse", "[Artículo] Costo-efectividad"],
+                    uso_clinico: ["Colocación embriones", "Monitoreo continuo", "Registro desarrollo", "Selección embriones"],
+                    legal: ["Seguridad equipo", "Consentimiento", "Privacidad visual", "Responsabilidad"],
+                    impacto: ["Selección embrionaria", "Mayor información", "Costo elevado", "Acceso limitado"]
+                }
+            },
+            "Medicina Regenerativa": {
+                "Terapia con Células Madre": {
+                    recursos: ["[Libro] Células Madre", "[Artículo] CME cardiopatía", "[Proyecto] Centro celular", "[Investigación] Diferenciación", "[Guía] Protocolos", "[Artículo] Seguridad", "[Video] Cultivo", "[Libro] Biología", "[Proyecto] Seguimiento", "[Artículo] Ética"],
+                    uso_clinico: ["Evaluación candidatos", "Aislamiento células", "Expansión diferenciación", "Implantación"],
+                    legal: ["Regulación terapia", "Consentimiento", "Origen células", "Responsabilidad"],
+                    impacto: ["Potencial regenerativo", "Tratamiento enfermedades", "Costo elevado", "Esperanza futura"]
+                },
+                "Ingeniería de Tejidos": {
+                    recursos: ["[Libro] Ingeniería Tejidos", "[Artículo] Andamios", "[Proyecto] Laboratorio", "[Investigación] Biocompatibilidad", "[Guía] Diseño scaffolds", "[Artículo] Vascularización", "[Video] Fabricación", "[Libro] Biomateriales", "[Proyecto] Implantación", "[Artículo] Ensayos clínicos"],
+                    uso_clinico: ["Indicaciones injertos", "Fabricación tejidos", "Implantación quirúrgica", "Seguimiento funcional"],
+                    legal: ["Regulación terapias", "Consentimiento ensayos", "Responsabilidad fallos", "Propiedad intelectual"],
+                    impacto: ["Reemplazo órganos", "Menor rechazo", "Costo experimental", "Esperanza"]
+                },
+                "Bioimpresión 3D": {
+                    recursos: ["[Libro] Bioimpresión 3D", "[Artículo] Impresión órganos", "[Proyecto] Laboratorio", "[Investigación] Viabilidad", "[Guía] Protocolos", "[Artículo] Aplicaciones", "[Video] Demostración", "[Libro] Tecnologías", "[Proyecto] Validación", "[Artículo] Futuro trasplantes"],
+                    uso_clinico: ["Diseño digital", "Selección biomateriales", "Impresión cultivo", "Implantación"],
+                    legal: ["Regulación órganos", "Consentimiento ensayos", "Propiedad intelectual", "Responsabilidad"],
+                    impacto: ["Potencial revolucionario", "Solución escasez", "Costo prohibitivo", "Futuro esperanzador"]
+                },
+                "Terapia Génica": {
+                    recursos: ["[Libro] Terapia Génica", "[Artículo] Vectores", "[Proyecto] Centro", "[Investigación] Corrección", "[Guía] Protocolos", "[Artículo] Seguridad", "[Video] Técnica", "[Libro] Genética molecular", "[Proyecto] Seguimiento", "[Artículo] Ética edición"],
+                    uso_clinico: ["Selección pacientes", "Administración vector", "Monitoreo eficacia", "Seguimiento"],
+                    legal: ["Regulación TG", "Consentimiento", "Responsabilidad reacciones", "Derechos genéticos"],
+                    impacto: ["Cura enfermedades", "Potencial revolucionario", "Costo muy alto", "Dilemas éticos"]
+                },
+                "Factores de Crecimiento Recombinantes": {
+                    recursos: ["[Libro] Factores Crecimiento", "[Artículo] FCR cicatrización", "[Proyecto] Centro producción", "[Investigación] Síntesis", "[Guía] Aplicaciones", "[Artículo] Eficacia", "[Video] Producción", "[Libro] Biología factores", "[Proyecto] Ensayos", "[Artículo] Costo-efectividad"],
+                    uso_clinico: ["Indicaciones FCR", "Dosificación", "Aplicación local", "Seguimiento respuesta"],
+                    legal: ["Regulación biofarmácos", "Consentimiento", "Patentes moléculas", "Responsabilidad"],
+                    impacto: ["Aceleración cicatrización", "Mejora regeneración", "Costo moderado", "Acceso creciente"]
+                }
+            },
+            "Diagnóstico por Imagen": {
+                "Resonancia Magnética 7 Tesla": {
+                    recursos: ["[Libro] RM 7T", "[Artículo] Ultra alta resolución", "[Proyecto] Centro RM", "[Investigación] Artefactos", "[Guía] Protocolos", "[Artículo] Seguridad", "[Video] Adquisición", "[Libro] Física RM", "[Proyecto] Correlación", "[Artículo] Aplicaciones"],
+                    uso_clinico: ["Selección casos", "Protocolos especializados", "Interpretación", "Validación diagnóstica"],
+                    legal: ["Autorización RM", "Consentimiento", "Seguridad implantes", "Responsabilidad"],
+                    impacto: ["Resolución superior", "Detección patología", "Costo muy elevado", "Acceso limitado"]
+                },
+                "PET-TC Híbrida": {
+                    recursos: ["[Libro] PET-TC Híbrida", "[Artículo] PET-TC oncología", "[Proyecto] Centro", "[Investigación] Algoritmos fusión", "[Guía] Radiofármacos", "[Artículo] Dosimetría", "[Video] Adquisición", "[Libro] Interpretación", "[Proyecto] Impacto estadificación", "[Artículo] Nuevas aplicaciones"],
+                    uso_clinico: ["Protocolos escaneo", "Interpretación diagnóstica", "Control calidad", "Capacitación"],
+                    legal: ["Normas radiación", "Protección personal", "Manejo residuos", "Documentación dosis"],
+                    impacto: ["Diagnóstico preciso", "Mejor estadificación", "Costo equipamiento", "Acceso limitado"]
+                },
+                "Ecografía 4D en Tiempo Real": {
+                    recursos: ["[Libro] Ecografía 4D", "[Artículo] Ecografía obstétrica", "[Proyecto] Centro", "[Investigación] Procesamiento", "[Guía] Técnicas", "[Artículo] Aplicaciones", "[Video] Técnica", "[Libro] Anatomía", "[Proyecto] Validación", "[Artículo] Impacto clínico"],
+                    uso_clinico: ["Evaluación tiempo real", "Visualización movimiento", "Diagnóstico dinámico", "Documentación video"],
+                    legal: ["Consentimiento", "Validez diagnóstica", "Privacidad imágenes", "Documentación"],
+                    impacto: ["Diagnóstico visual", "Comprensión pacientes", "Costo moderado", "Acceso creciente"]
+                },
+                "IA para Detección de Anomalías": {
+                    recursos: ["[Libro] IA Diagnóstico", "[Artículo] Deep Learning", "[Proyecto] Sistema IA", "[Investigación] Validación", "[Guía] Interpretación", "[Artículo] Sensibilidad especificidad", "[Video] Demostración", "[Libro] Redes neuronales", "[Proyecto] Integración PACS", "[Artículo] Impacto diagnóstico"],
+                    uso_clinico: ["Análisis asistido", "Detección anomalías", "Triaje casos", "Validación radiólogo"],
+                    legal: ["Responsabilidad compartida", "Validación regulatoria", "Consentimiento", "Determinación resultado"],
+                    impacto: ["Mejora sensibilidad", "Reducción tiempos", "Acceso hospitales pequeños", "Equidad diagnóstica"]
+                },
+                "Tomosíntesis Mamaria Digital": {
+                    recursos: ["[Libro] Tomosíntesis", "[Artículo] Tomosíntesis vs 2D", "[Proyecto] Centro mamografía", "[Investigación] Visualización", "[Guía] Protocolos", "[Artículo] Detección cáncer", "[Video] Técnica", "[Libro] Anatomía mamaria", "[Proyecto] Seguimiento", "[Artículo] Reducción biopsias"],
+                    uso_clinico: ["Cribado mamario", "Evaluación lesiones", "Diagnóstico diferencial", "Seguimiento"],
+                    legal: ["Consentimiento", "Privacidad mamaria", "Comunicación hallazgos", "Derivación especialista"],
+                    impacto: ["Mayor sensibilidad", "Detección temprana", "Reducción falsos positivos", "Mejora sobrevida"]
+                }
+            }
+        };
+
+        let currentUser = {
+            segment: null,
+            level: null,
+            downloadsUsed: 0,
+            downloadsMax: 20,
+            accessPercentage: 100
+        };
+
+        // FUNCIONES DE NAVEGACIÓN
+        function goToLanding() {
+            document.getElementById('landingPage').style.display = 'block';
+            document.getElementById('plansPage').classList.remove('active');
+            document.getElementById('libraryPage').classList.remove('active');
+        }
+
+        function goToPlans() {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('plansPage').classList.add('active');
+            document.getElementById('libraryPage').classList.remove('active');
+            renderSegments();
+        }
+
+        function goToLibrary() {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('plansPage').classList.remove('active');
+            document.getElementById('libraryPage').classList.add('active');
+            renderLibrary();
+        }
+
+        // RENDER PLANES
+        function renderSegments() {
+            const selector = document.getElementById('segmentSelector');
+            selector.innerHTML = '';
+            Object.keys(plansData).forEach(segment => {
+                const btn = document.createElement('button');
+                btn.className = 'segment-btn' + (currentUser.segment === segment ? ' active' : '');
+                btn.textContent = segment;
+                btn.onclick = () => selectSegment(segment);
+                selector.appendChild(btn);
+            });
+        }
+
+        function selectSegment(segment) {
+            currentUser.segment = segment;
+            renderSegments();
+            renderLevels();
+            clearPlanDetails();
+        }
+
+        function renderLevels() {
+            const selector = document.getElementById('levelSelector');
+            selector.innerHTML = '';
+            selector.classList.add('active');
+            if (currentUser.segment) {
+                Object.keys(plansData[currentUser.segment]).forEach(level => {
+                    const btn = document.createElement('button');
+                    btn.className = 'level-btn' + (currentUser.level === level ? ' active' : '');
+                    btn.textContent = level;
+                    btn.onclick = () => selectLevel(level);
+                    selector.appendChild(btn);
+                });
+            }
+        }
+
+        function selectLevel(level) {
+            currentUser.level = level;
+            renderLevels();
+            showPlanDetails();
+        }
+
+        function showPlanDetails() {
+            if (currentUser.segment && currentUser.level) {
+                const plan = plansData[currentUser.segment][currentUser.level];
+                const details = document.getElementById('planDetails');
+                details.classList.add('active');
+                details.innerHTML = `
+                    <h3>${currentUser.segment} - Nivel ${currentUser.level}</h3>
+                    <div class="plan-feature"><strong>Licencias:</strong> ${plan.licencias} al mes</div>
+                    <div class="plan-feature"><strong>Descargas:</strong> ${plan.descargas} documentos al mes</div>
+                    <div class="plan-feature"><strong>Acceso a biblioteca:</strong> 100% - Todos los contenidos disponibles</div>
+                    <div class="plan-feature"><strong>Módulos:</strong> Uso Clínico, Implicaciones Legales, Impacto Social</div>
+                    <div class="plan-price">${plan.precio}</div>
+                    <button class="btn-access" onclick="accessLibrary(${plan.descargas})">Acceder (Demo)</button>
+                `;
+            }
+        }
+
+        function clearPlanDetails() {
+            document.getElementById('planDetails').classList.remove('active');
+        }
+
+        function accessLibrary(maxDownloads) {
+            currentUser.downloadsMax = maxDownloads;
+            currentUser.accessPercentage = 100;
+            currentUser.downloadsUsed = 0;
+            goToLibrary();
+        }
+
+        // RENDER BIBLIOTECA
+        function renderLibrary() {
+            document.getElementById('libraryTitle').textContent = `Bienvenido - ${currentUser.segment} / ${currentUser.level}`;
+            document.getElementById('libraryDesc').textContent = `Acceso completo a la biblioteca: ${currentUser.downloadsMax} descargas mensuales disponibles`;
+            renderSidebar();
+            updateCounter();
+        }
+
+        function renderSidebar() {
+            const sidebar = document.getElementById('librarySidebar');
+            sidebar.innerHTML = '';
+            Object.keys(bibliotecaData).forEach(area => {
+                const section = document.createElement('div');
+                section.className = 'area-section';
+                section.innerHTML = `<div class="area-title" onclick="toggleArea('${area}')">${area}</div><div class="area-items" id="area-${area}"></div>`;
+                sidebar.appendChild(section);
+            });
+        }
+
+        function toggleArea(area) {
+            const items = document.getElementById(`area-${area}`);
+            items.classList.toggle('active');
+            if (items.classList.contains('active')) {
+                items.innerHTML = '';
+                Object.keys(bibliotecaData[area]).forEach(tech => {
+                    const item = document.createElement('div');
+                    item.className = 'tech-item';
+                    item.textContent = tech;
+                    item.onclick = () => selectTechnology(area, tech);
+                    items.appendChild(item);
+                });
+            }
+        }
+
+        function selectTechnology(area, tech) {
+            const mainContent = document.getElementById('libraryMainContent');
+            const techData = bibliotecaData[area][tech];
+
+            mainContent.innerHTML = `
+                <div class="breadcrumb">
+                    <a onclick="renderLibrary()">Biblioteca</a> > 
+                    <a onclick="toggleArea('${area}')">${area}</a> > 
+                    ${tech}
+                </div>
+
+                <h2>${tech}</h2>
+                <div class="tech-tabs">
+                    <button class="tab-btn active" onclick="selectTab('recursos')">Recursos (10)</button>
+                    <button class="tab-btn" onclick="selectTab('uso')">Uso Clínico</button>
+                    <button class="tab-btn" onclick="selectTab('legal')">Implicaciones Legales</button>
+                    <button class="tab-btn" onclick="selectTab('impacto')">Impacto Social</button>
+                </div>
+
+                <div class="tab-content active" id="tab-recursos">
+                    <div class="resource-grid">
+                        ${techData.recursos.map((r, i) => `
+                            <div class="resource-card">
+                                <div class="resource-type">${r.split(']')[0].substring(1)}</div>
+                                <div class="resource-title">${r.split('] ')[1]}</div>
+                                <button class="btn-download" id="btn-${i}" onclick="downloadResource(${i})" ${currentUser.downloadsUsed >= currentUser.downloadsMax ? 'disabled' : ''}>Descargar</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-uso">
+                    <div class="module-grid">
+                        ${techData.uso_clinico.map(u => `<div class="module-card"><h4>✓</h4><p>${u}</p></div>`).join('')}
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-legal">
+                    <div class="module-grid">
+                        ${techData.legal.map(l => `<div class="module-card"><h4>⚖️</h4><p>${l}</p></div>`).join('')}
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-impacto">
+                    <div class="module-grid">
+                        ${techData.impacto.map(imp => `<div class="module-card"><h4>🌍</h4><p>${imp}</p></div>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(`tab-${tab}`).classList.add('active');
+        }
+
+        function downloadResource(index) {
+            if (currentUser.downloadsUsed < currentUser.downloadsMax) {
+                currentUser.downloadsUsed++;
+                const btn = document.getElementById(`btn-${index}`);
+                btn.textContent = '✓ Descargado';
+                btn.classList.add('downloaded');
+                btn.disabled = true;
+                updateCounter();
+            } else {
+                alert('Has alcanzado tu límite de descargas este mes. Reset automático el próximo mes.');
+            }
+        }
+
+        function updateCounter() {
+            document.getElementById('downloadCount').textContent = currentUser.downloadsUsed;
+            document.getElementById('downloadMax').textContent = currentUser.downloadsMax;
+            const percentage = (currentUser.downloadsUsed / currentUser.downloadsMax) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+        }
+
+        // Inicializar landing page
+        window.onload = goToLanding;
+    </script>
+</body>
+</html>
